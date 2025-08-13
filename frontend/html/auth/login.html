@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Rasoi Sutra</title>
+  <link rel="stylesheet" href="../../css/auth.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="auth-container">
+    <button class="back-btn" onclick="window.location.href='../../index.html'">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+    <h1>Login</h1>
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <div class="forgot-password">
+        <a href="#" 
+          id="forgotPasswordLink"
+          style="text-decoration: none; color: black;"
+          onmouseover="this.style.color='blue'; this.style.textDecoration='none';"
+          onmouseout="this.style.color='black'; this.style.textDecoration='none';">
+          Forgot Password?
+        </a>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="register.html">Register</a></p>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal" id="forgotPasswordModal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <h2>Reset Password</h2>
+      <p>Enter your email address and we'll send you a link to reset your password.</p>
+      <form id="forgotPasswordForm">
+        <input type="email" id="resetEmail" placeholder="Your email address" required>
+        <button type="submit" style="margin-top: 1rem;">Send Reset Link</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Forgot Password Modal Handling
+    document.getElementById('forgotPasswordLink').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('forgotPasswordModal').style.display = 'flex';
+    });
+
+    document.getElementById('closeModal').addEventListener('click', function() {
+      document.getElementById('forgotPasswordModal').style.display = 'none';
+    });
+
+    // Close modal when clicking outside
+    window.addEventListener('click', function(e) {
+      if (e.target === document.getElementById('forgotPasswordModal')) {
+        document.getElementById('forgotPasswordModal').style.display = 'none';
+      }
+    });
+
+    // Form submission handling (placeholder - you would connect this to your actual auth system)
+    document.getElementById('forgotPasswordForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('resetEmail').value;
+      alert(`Password reset link has been sent to ${email}`);
+      document.getElementById('forgotPasswordModal').style.display = 'none';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // Add your actual login logic here
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      console.log('Login attempt with:', email, password);
+      // In a real app, you would validate and send to your backend
+    });
+  </script>
+  <script type="module" src="../../js/auth/login.js"></script>
+</body>
+</html>

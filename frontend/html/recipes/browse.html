@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Recipes</title>
+  <link rel="stylesheet" href="../../css/recipes.css">
+</head>
+<body>
+  <header>
+    <div class="nav-left">
+      <a href="../../index.html" aria-label="Rasoi Sutra Home">
+        <img src="../../images/logo.png" alt="" style="height:50px;">
+      </a>
+      <span class="brand-name">Rasoi Sutra</span>
+    </div>
+    <nav>
+      <a href="../../index.html">Home</a>
+      <a href="../profile/view.html">Profile</a>
+      <a id="logoutBtn">Logout</a>
+    </nav>
+  </header>
+
+  <div class="filters">
+    <select id="cuisine">
+      <option value="">All Cuisines</option>
+      <option value="italian">Italian</option>
+      <option value="indian">Indian</option>
+      <option value="chinese">Chinese</option>
+      <option value="korean">Korean</option>
+      <option value="japanese">Japanese</option>
+      <option value="french">French</option>
+      <option value="germany">Germany</option>
+    </select>
+    <select id="mealType">
+      <option value="breakfast">breakfast</option>
+      <option value="lunch">lunch</option>
+      <option value="dinner">dinner</option>
+      <option value="snack">snack</option>
+      <option value="teatime">teatime</option>
+    </select>
+    <select id="diet">
+      <option value="">All Diets</option>
+      <option value="vegetarian">Vegetarian</option>
+      <option value="vegan">Vegan</option>
+      <option value="pescatarian">pescatarian</option>
+      <option value="none">none</option>
+    </select>
+    <select id="maxReadyTime">
+      <option value="">Any Time</option>
+      <option value="15">15 min</option>
+      <option value="30">30 min</option>
+      <option value="45">45 min</option>
+      <option value="60">1 hour</option>
+    </select>
+    <select id="includeIngredients">
+        <option value="">Any Ingredients</option>
+        <option value="chicken">Chicken</option>
+        <option value="tomato">Tomato</option>
+        <option value="potato">Potato</option>
+        <option value="egg">Egg</option>
+        <option value="rice">Rice</option>
+    </select>
+    <select id="page">
+      <option value="1">Page 1</option>
+      <option value="2">Page 2</option>
+      <option value="3">Page 3</option>
+      <option value="4">Page 4</option>
+    </select>
+
+    <select id="limit">
+      <option value="5">5</option>
+      <option value="10">10</option>
+      <option value="20">20</option>
+      <option value="50">50</option>
+    </select>
+    <button id="searchBtn">Search</button>
+  </div>
+
+  <div class="recipes-container" id="recipesList">
+    <!-- Recipes will be loaded here by JS -->
+  </div>
+
+  <script type="module" src="../../js/recipes/browse.js"></script>
+  <!-- <script type="module">
+  import { logout } from '../../js/utils/auth.js';
+  document.getElementById('logoutBtn').addEventListener('click', logout);
+</script> -->
+</body>
+</html>

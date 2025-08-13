@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile</title>
+  <link rel="stylesheet" href="../../css/profile.css">
+</head>
+<body>
+  <header>
+    <h1>Edit Profile</h1>
+    <nav>
+      <a href="view.html">← Back to Profile</a>
+    </nav>
+  </header>
+
+  <main class="edit-container">
+    <form id="profileForm">
+      <label>Name:</label>
+      <input type="text" id="name" required>
+
+      <label>Dietary Preference:</label>
+      <select id="dietary_preference" required>
+        <option value="vegetarian">Vegetarian</option>
+        <option value="vegan">Vegan</option>
+        <option value="omnivore">Omnivore</option>
+      </select>
+
+      <label>Allergies (comma separated):</label>
+      <input type="text" id="allergies">
+
+      <label>Cooking Skill Level:</label>
+      <select id="cooking_skill_level" required>
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+
+      <button type="submit">Save Changes</button>
+    </form>
+  </main>
+
+  <script type="module" src="../../js/profile/edit.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Rasoi Sutra</title>
+  <link rel="stylesheet" href="../../css/auth.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="auth-container">
+    <button class="back-btn" onclick="window.location.href='../../index.html'">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+    <h1>Create Account</h1>
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="password" id="password" placeholder="Create Password" required>
+      
+      <select id="dietary_preference" required>
+        <option value="" disabled selected>Dietary Preference</option>
+        <option value="vegetarian">Vegetarian</option>
+        <option value="vegan">Vegan</option>
+        <option value="omnivore">Omnivore</option>
+        <option value="pescatarian">Pescatarian</option>
+        <option value="gluten_free">Gluten-Free</option>
+        <option value="dairy_free">Dairy-Free</option>
+      </select>
+      
+      <input type="text" id="allergies" placeholder="Allergies (comma separated)">
+      
+      <select id="cooking_skill_level" required>
+        <option value="" disabled selected>Cooking Skill Level</option>
+        <option value="beginner">Beginner (Just starting out)</option>
+        <option value="intermediate">Intermediate (Comfortable with basics)</option>
+        <option value="advanced">Advanced (Experienced cook)</option>
+      </select>
+      <p class="skill-level-info">This helps us recommend suitable recipes</p>
+      
+      <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+  </div>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // Get form values
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const dietaryPreference = document.getElementById('dietary_preference').value;
+      const allergies = document.getElementById('allergies').value;
+      const skillLevel = document.getElementById('cooking_skill_level').value;
+      
+      // In a real app, you would validate and send to your backend
+      console.log('Registration submitted:', {
+        name,
+        email,
+        password,
+        dietaryPreference,
+        allergies: allergies.split(',').map(a => a.trim()),
+        skillLevel
+      });
+      
+      // Show success message (in a real app, you would redirect after successful registration)
+      alert('Registration successful! Redirecting to login...');
+      window.location.href = 'login.html';
+    });
+  </script>
+  <script type="module" src="../../js/auth/register.js"></script>
+</body>
+</html>

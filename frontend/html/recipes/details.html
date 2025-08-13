@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Details</title>
+  <link rel="stylesheet" href="../../css/recipes.css">
+</head>
+<body>
+  <header>
+    <a href="browse.html">← Back to Recipes</a>
+    <h1>Recipe Details</h1>
+  </header>
+
+  <main class="recipe-details">
+    <div class="recipe-header">
+      <img id="recipeImage" src="" alt="Recipe image">
+      <div>
+        <h2 id="recipeTitle"></h2>
+        <p id="recipeTime"></p>
+        <button id="saveRecipeBtn">Save Recipe</button>
+      </div>
+    </div>
+
+    <div class="recipe-content">
+      <section>
+        <h3>Ingredients</h3>
+        <ul id="ingredientsList"></ul>
+      </section>
+
+      <section>
+        <h3>Instructions</h3>
+        <ol id="instructionsList"></ol>
+      </section>
+    </div>
+
+    <section class="ratings">
+      <h3>Rate This Recipe</h3>
+      <div class="star-rating">
+        ★★★★★
+        <div class="stars" id="ratingStars">
+          <span data-value="1">★</span>
+          <span data-value="2">★</span>
+          <span data-value="3">★</span>
+          <span data-value="4">★</span>
+          <span data-value="5">★</span>
+        </div>
+      </div>
+      <textarea id="reviewText" placeholder="Your review..."></textarea>
+      <button id="submitRatingBtn">Submit Rating</button>
+    </section>
+  </main>
+
+  <script type="module" src="../../js/recipes/details.js"></script>
+</body>
+</html>
